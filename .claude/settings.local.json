@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(cat:*)",
+      "Bash(npx:*)",
+      "Bash(mkdir:*)",
+      "Bash(npm install:*)",
+      "Bash(JWT_SECRET=thisisatest32characterjwtsecretkey APP_URL=http://localhost:8080 npx tsc --noEmit 2>&1)",
+      "Bash(JWT_SECRET=thisisatest32characterjwtsecretkey APP_URL=http://localhost:8080 npm run build 2>&1)",
+      "Bash(kill:*)"
+    ]
+  }
+}

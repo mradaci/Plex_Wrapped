@@ -1,0 +1,31 @@
+services:
+  plex-wrapped:
+    image: plex-wrapped:latest
+    build: .
+    container_name: plex-wrapped
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - plex-wrapped-data:/data
+      - plex-wrapped-logs:/logs
+    environment:
+      # REQUIRED — change these before deploying
+      - JWT_SECRET=change-me-to-a-32-char-random-string!!
+      - APP_URL=http://localhost:8080
+      # OPTIONAL
+      - PORT=8080
+      - LOG_LEVEL=info
+      - CACHE_TTL_HOURS=24
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  plex-wrapped-data:
+    driver: local
+  plex-wrapped-logs:
+    driver: local
